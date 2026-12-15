@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tratado de Paz - Processo Nº 001</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Montserrat:wght@400;600;800&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0; padding: 15px;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow-x: hidden;
+    }
+
+    #doc {
+      background: #fff; max-width: 750px; width: 100%;
+      padding: 40px 30px; border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.05);
+      text-align: center; position: relative;
+      /* Garante altura mínima para o botão ter espaço para fugir dentro do card */
+      min-height: 720px;
+    }
+
+    #doc::before {
+      content: ''; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px;
+      border: 2px solid #e2e8f0; border-radius: 8px; pointer-events: none;
+    }
+
+    .stamp {
+      display: inline-block; border: 3px solid #ef4444; color: #ef4444;
+      font-weight: 800; font-size: 14px; padding: 6px 14px;
+      border-radius: 6px; transform: rotate(-6deg);
+      letter-spacing: 2px; margin-bottom: 20px;
+      text-transform: uppercase; background: rgba(239, 68, 68, 0.05);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif; font-size: 34px;
+      color: #1e293b; margin: 0 0 5px 0; line-height: 1.2;
+    }
+
+    .subtitle {
+      color: #64748b; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 3px; font-weight: 600; margin-bottom: 30px;
+    }
+
+    .content {
+      font-family: 'Playfair Display', serif; font-size: 19px;
+      color: #334155; line-height: 1.7; text-align: justify;
+      padding: 0 10px; margin-bottom: 35px;
+    }
+
+    .content b { color: #0f172a; }
+
+    .clauses {
+      text-align: left; background: #f8fafc; border-left: 4px solid #f59e0b;
+      padding: 20px 25px; margin: 0 10px 35px 10px; border-radius: 0 8px 8px 0;
+    }
+
+    .clauses p {
+      margin: 10px 0; font-size: 15px; color: #475569;
+      line-height: 1.5; font-family: 'Montserrat', sans-serif;
+    }
+
+    .clauses b { color: #1e293b; }
+
+    .buttons {
+      display: flex; gap: 15px; justify-content: center;
+      align-items: center; flex-wrap: wrap; margin-top: 10px;
+      position: relative; z-index: 2;
+    }
+
+    button {
+      border: none; cursor: pointer; font-weight: 800;
+      font-family: 'Montserrat', sans-serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border-radius: 50px;
+    }
+
+    #yes {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white; padding: 16px 32px; font-size: 18px;
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    #yes:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 15px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    #no {
+      background: #f1f5f9; color: #64748b; padding: 16px 32px;
+      font-size: 18px; border: 2px solid #e2e8f0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      /* IMPORTANTE: nenhuma transition de left/top aqui!
+         Se tiver, o botão desliza e parece sair da tela. */
+      transition: background 0.2s ease, color 0.2s ease;
+      z-index: 10;
+    }
+
+    #no:hover { background: #e2e8f0; color: #ef4444; }
+
+    .hidden { display: none !important; }
+
+    #result h1 { color: #059669; margin-bottom: 15px; }
+
+    #result p {
+      font-size: 18px; color: #475569; line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .signature-box {
+      margin-top: 40px; display: flex; justify-content: space-around;
+      flex-wrap: wrap; gap: 30px;
+    }
+
+    .sig {
+      text-align: center; width: 200px;
+    }
+
+    .sig-name {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 24px; color: #1e293b; border-bottom: 1px solid #94a3b8;
+      padding-bottom: 5px; margin-bottom: 8px;
+    }
+
+    .sig-role {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+      color: #64748b; font-weight: 600;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      80% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; align-items: flex-start; padding-top: 20px; }
+      #doc { padding: 30px 18px; min-height: 85vh; }
+      h1 { font-size: 27px; }
+      .content { font-size: 17px; padding: 0; }
+      .clauses { padding: 15px; margin: 0 0 30px 0; }
+      .buttons { flex-direction: column; width: 100%; }
+      #yes, #no { width: 100%; max-width: 320px; }
+      .stamp { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="doc">
+    <div id="proposal">
+      <div class="stamp">⚠️ Urgente</div>
+      <h1>Tratado de Paz</h1>
+      <div class="subtitle">Processo Nº 001 • Caso do Bigode</div>
+
+      <div class="content">
+        <p>Eu, abaixo-assinado (o rapaz atualmente de <b>rosto liso</b>), venho por meio deste documento oficial apresentar minhas sinceras desculpas por ter removido o bigode sem a devida autorização prévia da <b>Excelentíssima Juíza</b>.</p>
+        <p>Reconheço que o ato foi impulsivo, que o espelho não é meu aliado e que o arrependimento já bateu. Portanto, proponho a imediata <b>cessação das hostilidades</b> (e da cara feia) mediante a aceitação dos termos abaixo:</p>
+      </div>
+
+      <div class="clauses">
+        <p><b>Cláusula 1ª:</b> Fica decretado o fim do gelo e o retorno imediato dos beijos e abraços.</p>
+        <p><b>Cláusula 2ª:</b> O réu compromete-se a deixar o bigode crescer novamente e a não encostar em lâminas sem consultar a juíza.</p>
+        <p><b>Cláusula 3ª:</b> A juíza concorda em não me chamar de "cara de bebê" mais de 3 vezes ao dia durante o período de crescimento.</p>
+      </div>
+
+      <p style="font-weight: 600; color: #1e293b; margin-bottom: 20px; font-size: 18px;">A Excelentíssima Juíza aceita os termos e concede o perdão?</p>
+
+      <div class="buttons">
+        <button id="yes" onclick="aceitar()">Sim, eu perdoo! ❤️</button>
+        <button id="no" onclick="negar()">Rejeito! 😤</button>
+      </div>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="stamp" style="border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.05);">✅ Aprovado</div>
+      <h1>PAZ SELADA! 🎉</h1>
+      <p>O tratado foi oficialmente assinado e entrou em vigor imediato. O gelo derreteu, a guerra acabou e o bigode já está em processo de reconstrução.</p>
+      <p style="font-size: 22px;">Pode vir cobrar o beijo de reconciliação! 💋</p>
+
+      <div class="signature-box">
+        <div class="sig">
+          <div class="sig-name">Ele</div>
+          <div class="sig-role">O Arrependido (Rosto Liso)</div>
+        </div>
+        <div class="sig">
+          <div class="sig-name">Ela</div>
+          <div class="sig-role">A Juíza (Dona da Razão)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const frases = [
+      "Rejeito! 😤", "Tem certeza disso?", "Cresce rápido, juro!",
+      "Foi um acidente de barbeador...", "Pensa na economia de shampoo de barba!",
+      "Fico mais aerodinâmico assim!", "Até quem me conhece estranhou.",
+      "Posso desenhar um de canetinha?", "Prometo não fazer de novo sem avisar!",
+      "O botão verde tá logo ali...", "Ainda com raiva?", "Olha essa cara de arrependido 🥺",
+      "Foi o barbeador, não fui eu!", "Um beijo resolve isso?", "Por favoooor!",
+      "Você tá sendo dura comigo.", "Colabora que eu recolabo.", "Aperta no Sim, vai.",
+      "Você vai mesmo me rejeitar?", "Pensa no nosso futuro sem bigode!",
+      "Compro uma barba postiça pra você?", "Já tô arrependido, olha só!",
+      "Juro que cresce numa semana!", "Dá uma chance pro queixo liso.",
+      "Não desiste de mim assim!", "Já tô passando sérum de crescimento!",
+      "Clica no Sim, por favor.", "Isso é covardia, sabia?", "Aperta logo esse botão!",
+      "Você é implacável comigo.", "Tô quase chorando aqui.", "Já disse que tem beijo no fim!",
+      "Aceita o tratado, juíza.", "Me dá um voto de confiança.",
+      "O rosto liso realça meu olhar!", "Isso já é perseguição.",
+      "Chega de 'Rejeito', vai...", "Socorro, alguém me defende!",
+      "Última chance de paz.", "Ok, é guerra então.", "Mentira, eu me rendo primeiro!",
+      "Clica no Sim de vez!"
+    ];
+    let count = 0;
+
+    function negar(){
+      const doc = document.getElementById('doc');
+      const btnYes = document.getElementById('yes');
+      const btnNo = document.getElementById('no');
+
+      btnNo.innerText = frases[count % frases.length];
+      count++;
+
+      const novoTamanho = Math.min(18 + (count * 2), 40);
+      btnYes.style.fontSize = novoTamanho + 'px';
+      btnYes.style.padding = Math.min(15 + count, 25) + 'px ' + Math.min(30 + count, 50) + 'px';
+
+      // O botão passa a fugir só DENTRO do card (#doc), nunca fora dele.
+      // Isso garante que ele nunca saia da área visível, seja qual for
+      // o tamanho real da tela.
+      btnNo.style.position = 'absolute';
+      btnNo.style.left = '0px';
+      btnNo.style.top = '0px';
+
+      const docRect = doc.getBoundingClientRect();
+      const btnRect = btnNo.getBoundingClientRect();
+      const margin = 10;
+
+      const maxX = Math.max(docRect.width - btnRect.width - margin, margin);
+      const maxY = Math.max(docRect.height - btnRect.height - margin, margin);
+
+      const randomX = margin + Math.random() * (maxX - margin);
+      const randomY = margin + Math.random() * (maxY - margin);
+
+      btnNo.style.left = randomX + 'px';
+      btnNo.style.top = randomY + 'px';
+    }
+
+    function aceitar(){
+      document.getElementById('proposal').classList.add('hidden');
+      const result = document.getElementById('result');
+      result.classList.remove('hidden');
+      result.classList.add('animate-pop');
+      confetti();
+    }
+
+    function confetti(){
+      const colors = ['#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899'];
+      const container = document.createElement('div');
+      container.style.cssText = 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999;';
+      document.body.appendChild(container);
+      for(let i=0;i<120;i++){
+        const p = document.createElement('div');
+        const size = 6 + Math.random()*8;
+        p.style.cssText = `position:absolute;top:-20px;left:${Math.random()*100}%;width:${size}px;height:${size}px;background:${colors[i%colors.length]};border-radius:${Math.random()>0.5?'50%':'2px'};opacity:1;transition:transform ${2+Math.random()*2}s ease-in, opacity ${2+Math.random()*2}s ease-in;`;
+        container.appendChild(p);
+        requestAnimationFrame(()=>{
+          p.style.transform = `translateY(110vh) rotate(${Math.random()*720-360}deg)`;
+          p.style.opacity = '0';
+        });
+      }
+      setTimeout(() => container.remove(), 5000);
+    }
+  </script>
+</body>
+</html>
