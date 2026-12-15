@@ -1,5 +1,7 @@
 # Tirei o bigode! — Tratado de Paz
 
+🌐 **Site no ar: https://nicolasdvale.github.io/tirei-o-bigode/**
+
 Site interativo e bem-humorado “Tratado de Paz — Processo Nº 001”, criado no Google Apps Script.
 
 A página apresenta um “tratado” pedindo perdão por ter tirado o bigode sem autorização. O botão **“Rejeito!”** foge dentro do card e troca de frase a cada clique, enquanto o botão **“Sim, eu perdoo!”** cresce. Ao aceitar, aparece a tela “PAZ SELADA!” com confetes e assinaturas.
